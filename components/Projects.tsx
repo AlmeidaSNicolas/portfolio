@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { Claudinho } from "@/components/Claudinho";
 import { useLanguage, type Lang } from "@/components/LanguageProvider";
 import { links } from "@/lib/links";
 import type { ApiProject } from "@/lib/projects";
@@ -128,7 +129,7 @@ export function Projects({ apiProjects }: { apiProjects: Record<Lang, ApiProject
           className="wide back"
           name="Acessibilidade no Bairro"
           logo="♿"
-          colors={["#ffc61a", "#6b1f6e"]}
+          colors={["#4f7cff", "#0b1e5b"]}
           copy={p.accessibility}
           stack={["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript"]}
           href={links.accessibilityRepo}
@@ -152,7 +153,7 @@ export function Projects({ apiProjects }: { apiProjects: Record<Lang, ApiProject
         <Card
           name="PortfolioSync"
           logo="⟳"
-          colors={["#ff5c7a", "#ff9a3c"]}
+          colors={["#38bdf8", "#1f49d6"]}
           copy={p.portfoliosync}
           stack={sync?.stack ?? ["Java 21", "Spring Boot 4", "PostgreSQL", "Flyway", "Docker"]}
           href={sync?.htmlUrl ?? links.syncRepo}
@@ -167,7 +168,7 @@ export function Projects({ apiProjects }: { apiProjects: Record<Lang, ApiProject
         <Card
           name="Job Hunter"
           logo="◎"
-          colors={["#19d3a2", "#2457ff"]}
+          colors={["#22d3ee", "#4338ca"]}
           copy={p.jobhunter}
           stack={p.jobhunter.stack}
           href={links.jobHunterRepo}
@@ -204,25 +205,25 @@ export function Projects({ apiProjects }: { apiProjects: Record<Lang, ApiProject
           />
         </Card>
 
-        <Card
-          className="wide mac"
-          name="Claudinho"
-          logo="✱"
-          colors={["#ff8a3d", "#8a2be2"]}
-          copy={p.claudinho}
-          stack={["Swift", "macOS"]}
-          href={links.claudinhoRepo}
-        >
-          <div className="menubar" aria-hidden="true">
-            <span>Finder</span>
-            <span className="r">
-              <img src="/img/barra.png" alt="" /> 22:01
-            </span>
+        <article className="pc wide mac reveal">
+          <div className="stage">
+            <Claudinho />
           </div>
-          <div className="pop">
-            <img src="/img/painel.gif" alt="Claudinho" loading="lazy" />
+          <div className="info">
+            <div>
+              <h3>
+                <b>Claudinho</b>: {p.claudinho.summary} <b>{p.claudinho.strong}</b>
+              </h3>
+              <ul>
+                <li>Swift</li>
+                <li>macOS</li>
+              </ul>
+            </div>
+            <a className="go mag" href={links.claudinhoRepo} target="_blank" rel="noopener noreferrer">
+              {t.projects.code} ↗
+            </a>
           </div>
-        </Card>
+        </article>
       </div>
 
       {more.length > 0 && (

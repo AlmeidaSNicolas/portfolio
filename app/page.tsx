@@ -1,4 +1,5 @@
 import { Site } from "@/components/Site";
+import { getActivity } from "@/lib/github";
 import { getProjects } from "@/lib/projects";
 
 // getProjects() turns every failure (API asleep, timeout, 5xx) into null, so the
@@ -10,7 +11,7 @@ import { getProjects } from "@/lib/projects";
 export const revalidate = 60;
 
 export default async function Home() {
-  const [es, en] = await Promise.all([getProjects("es"), getProjects("en")]);
+  const [es, en, activity] = await Promise.all([getProjects("es"), getProjects("en"), getActivity()]);
 
-  return <Site apiProjects={{ es, en }} />;
+  return <Site apiProjects={{ es, en }} activity={activity} />;
 }

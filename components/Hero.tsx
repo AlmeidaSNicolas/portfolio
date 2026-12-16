@@ -2,85 +2,48 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Mascot } from "@/components/Mascot";
 import { links } from "@/lib/links";
 
-const SKILLS = {
-  backend: ["Java 17 / 21", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "APIs REST"],
-  data: ["PostgreSQL", "MySQL", "SQL", "Flyway"],
-  delivery: ["JUnit 5", "Mockito", "Testcontainers", "WireMock", "Docker", "GitHub Actions", "CI/CD", "Maven"],
-  front: ["TypeScript", "React", "Next.js", "Node.js", "Microfrontends"],
-} as const;
-
-function Letters({ word, start }: { word: string; start: number }) {
-  return (
-    <>
-      {[...word].map((letter, i) => (
-        <i key={i} style={{ animationDelay: `${start + i * 60}ms` }}>
-          {letter}
-        </i>
-      ))}
-    </>
-  );
-}
-
 export function Hero() {
-  const { lang, t } = useLanguage();
-  const [word, setWord] = useState(0);
-  const [leaving, setLeaving] = useState(false);
+  const { t } = useLanguage();
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let swap: ReturnType<typeof setTimeout>;
-    const timer = setInterval(() => {
-      setLeaving(true);
-      swap = setTimeout(() => {
-        setWord((w) => w + 1);
-        setLeaving(false);
-      }, 450);
-    }, 2400);
-    return () => {
-      clearInterval(timer);
-      clearTimeout(swap);
-    };
+    const timer = setInterval(() => setIndex((i) => i + 1), 2400);
+    return () => clearInterval(timer);
   }, []);
 
-  const groups = [
-    ...(Object.keys(SKILLS) as (keyof typeof SKILLS)[]).map((key) => [key, SKILLS[key]] as const),
-    ["ai", t.hero.teamSkills] as const,
-  ];
+  const thing = t.intro.things[index % t.intro.things.length];
 
   return (
-    <header className="hero">
-      <canvas id="net" aria-hidden="true" />
-      <div className="hc">
-        <h1 aria-label="Nicolas Almeida">
-          <Letters word="Nicolas" start={0} />
-          <span className="l2">
-            <Letters word="Almeida" start={480} />
-          </span>
-        </h1>
-        <p className="exp">{t.hero.experienced}</p>
-        <p className="rot">
-          <span className={leaving ? "out" : ""}>{t.hero.rotating[word % t.hero.rotating.length]}</span>
-        </p>
-        <div className="stack-groups">
-          {groups.map(([key, items]) => (
-            <div className="stack-group" key={key}>
-              <b>{t.hero.groups[key]}</b>
-              {items.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-        <a className="btn mag" href="#showcase">
-          {t.hero.see} ↓
-        </a>{" "}
-        <a className="btn ghost mag" href="#path">
-          {t.hero.path}
-        </a>{" "}
-        <a className="btn ghost mag" href={links.cv[lang]} download={`Nicolas_Almeida_CV_${lang.toUpperCase()}.pdf`}>
-          {t.hero.downloadCv} ⤓
+    <header className="hello" id="top">
+      <Mascot />
+      <p className="kicker">{t.intro.kicker}</p>
+      <h1>
+        {t.intro.hello}
+        <span className="dim">{t.intro.build}</span>
+        <span className="thing" key={thing}>
+          {thing}
+        </span>
+      </h1>
+      <p className="lead">{t.intro.lead}</p>
+      <div className="actions">
+        <a className="btn mag" href="#contact">
+          {t.intro.talk}
+        </a>
+        <a className="btn ghost mag" href="#showcase">
+          {t.intro.see} ↓
+        </a>
+      </div>
+      <div className="cvs">
+        <span>{t.intro.cv}</span>
+        <a href={links.cv.es} download="Nicolas_Almeida_CV_ES.pdf">
+          ⤓ {t.intro.cvEs}
+        </a>
+        <a href={links.cv.en} download="Nicolas_Almeida_CV_EN.pdf">
+          ⤓ {t.intro.cvEn}
         </a>
       </div>
     </header>

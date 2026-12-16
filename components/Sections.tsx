@@ -24,11 +24,11 @@ export function Team() {
             <g className="body">
               <path
                 d="M62 34H148Q158 34 163 43L200 101Q206 110 200 119L163 177Q158 186 148 186H62Q52 186 47 177L12 119Q6 110 12 101L47 43Q52 34 62 34Z"
-                fill="#e0533d"
+                fill="var(--ac)"
               />
               <g className="eyes">
-                <rect x="105" y="68" width="14" height="34" rx="7" transform="rotate(-28 112 85)" fill="#1c0d0a" />
-                <rect x="143" y="68" width="14" height="34" rx="7" transform="rotate(-28 150 85)" fill="#1c0d0a" />
+                <rect x="105" y="68" width="14" height="34" rx="7" transform="rotate(-28 112 85)" fill="#fff" />
+                <rect x="143" y="68" width="14" height="34" rx="7" transform="rotate(-28 150 85)" fill="#fff" />
               </g>
             </g>
             <circle className="dot" cx="186" cy="184" r="22" fill="#4ade80" stroke="var(--sf)" strokeWidth="9" />

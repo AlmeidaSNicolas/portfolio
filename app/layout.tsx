@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
@@ -9,9 +9,9 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-const display = Bricolage_Grotesque({
+const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "700", "800"],
+  weight: ["400", "500", "700"],
   variable: "--font-display",
 });
 

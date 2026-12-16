@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M32 14V7" stroke="#ff6b4a" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="32" cy="6" r="5" fill="#ffc46b"/>
-  <rect x="1" y="29" width="8" height="18" rx="4" fill="#ff4d8d"/>
-  <rect x="55" y="29" width="8" height="18" rx="4" fill="#ff4d8d"/>
-  <path d="M19 13H45Q50 13 52.500 17L59 34Q61 38 59 42L52.500 57Q50 62 45 62H19Q14 62 11.500 57L5 42Q3 38 5 34L11.500 17Q14 13 19 13Z" fill="#ff6b4a"/>
-  <rect x="12" y="23" width="40" height="27" rx="13" fill="#160d12"/>
-  <rect x="21" y="29" width="7" height="15" rx="3.500" fill="#f4f1ec" transform="rotate(-18 24.500 36.500)"/>
-  <rect x="38" y="29" width="7" height="15" rx="3.500" fill="#f4f1ec" transform="rotate(-18 41.500 36.500)"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#1f49d6"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="18" fill="#fff" stroke="url(#g)" stroke-width="6"/>
+  <rect x="19" y="22" width="9" height="18" rx="4.500" fill="#101a2b"/>
+  <rect x="36" y="22" width="9" height="18" rx="4.500" fill="#101a2b"/>
 </svg>
