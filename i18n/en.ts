@@ -1,85 +1,77 @@
 import type { Dictionary } from "./es";
 
 export const en: Dictionary = {
-  nav: {
-    projects: "/projects",
-    howItWorks: "/how-it-works",
-    experience: "/experience",
-    contact: "/contact",
-  },
+  nav: { projects: "Work", path: "Path" },
   hero: {
-    status: "available · Laredo, Cantabria (Spain)",
-    tagline:
-      "Java backend developer. I build APIs and services that run in production, not just on localhost.",
+    experienced: "Experienced in",
+    rotating: ["Java 17 / 21 + Spring Boot", "REST APIs", "PostgreSQL + Flyway", "Docker and CI/CD", "LLM integration"],
+    groups: { backend: "Backend", data: "Data", delivery: "Quality", front: "Front", ai: "AI and team" },
+    teamSkills: ["LLM integration", "AI-assisted development", "Scrum", "Team lead"],
+    see: "See my work",
+    path: "Path",
     downloadCv: "Download CV",
-    response: {
-      role: "Backend Developer",
-      experience: "1.5 years · Slever AI",
-    },
+  },
+  hidrata: {
+    text: "An iPhone app that turns drinking water into a game: streaks, points, a shop and widgets.",
+    chips: ["SwiftUI", "54 tests", "14 achievements", "Tested on simulator"],
+  },
+  bot: {
+    title: "The bot in numbers",
+    text: "Geopolítica News filters, translates and posts news to Telegram on its own.",
+    stats: ["posts", "outlets", "topic filters", "countries watched"],
+    pipeline: ["NewsAPI", "3 filters", "dedup", "DeepL", "Telegram"],
+    note: "Posts counted on the channel on 16 Dec 2026.",
   },
   projects: {
-    title: "Projects",
-    bot: {
-      badge: "IN PRODUCTION",
-      title: "Geopolitical news curation bot",
-      description:
-        "Plain Java, no frameworks. Monitors 14 international sources, filters by region and topic, translates with DeepL and posts to a public Telegram channel.",
-      metricCaption: "news items filtered down to what matters, per run",
-      viewChannel: "View channel",
-      viewCode: "Code",
+    title: "Work",
+    code: "View code",
+    more: "Also on GitHub",
+    accessibility: {
+      tag: "Back-end",
+      summary: "the API behind a collaborative accessibility map:",
+      strong: "validation, security and errors",
+      kind: "My role",
+      result: "Full stack (back and front). I lead 4 people from different countries.",
+    },
+    portfoliosync: {
+      tag: "Webhooks",
+      summary: "the API that",
+      strong: "keeps my portfolio up to date",
+      kind: "Live",
+      result: "Each push arrives through a signed webhook.",
+    },
+    jobhunter: {
+      tag: "Jobs",
+      summary: "looks for jobs and",
+      strong: "only reports what is new",
+      kind: "In use",
+      result: "7 sources. It never applies for you.",
+      stack: ["Java 21", "No frameworks", "Telegram"],
     },
     claudinho: {
-      title: "Claudinho",
-      description:
-        "Native macOS menu bar app that shows what Claude Code is doing and how much usage is left.",
-      meta: "Swift · 7 ★ on GitHub",
-    },
-    airport: {
-      title: "Airport Backend",
-      description:
-        "Layered REST API for flights and aircraft, with JWT authentication and Bcrypt-hashed passwords.",
-    },
-    tiempo: {
-      title: "Tiempo-Focus",
-      description: "Pomodoro app with persistent tasks and timer.",
+      tag: "Claude Code",
+      summary: "a chef in the Mac menu bar that",
+      strong: "shows what Claude Code is doing",
+      kind: "Mac app",
+      result: "Live activity and usage.",
     },
   },
-  howItWorks: {
-    title: "How it gets here",
-    intro:
-      "A push to GitHub becomes a card on this site. This is the path, in order.",
-    steps: [
-      { title: "Push to GitHub", detail: "A commit in a repository tagged with the portfolio topic." },
-      { title: "Webhook + HMAC", detail: "The API verifies the signature. No valid signature, it answers 401." },
-      { title: "Unique delivery", detail: "Each delivery is recorded once. If GitHub resends it, it is ignored." },
-      { title: "portfolio.json", detail: "The API reads the file and the repository metadata." },
-      { title: "es/en validation", detail: "Title and description are required in Spanish and English." },
-      { title: "PostgreSQL", detail: "Stored under the repository's GitHub id." },
-      { title: "This site", detail: "The site reads /api/projects, cached for 1 hour (ISR)." },
-    ],
+  team: {
+    title: "My AI team",
+    online: "Online",
+    name: "PR Reviewer",
+    text: "A Claude-based agent that helps me review my pull requests.",
+    checks: ["reads the diff", "runs the tests", "looks for validation gaps", "checks errors and HTTP statuses", "points out what to improve"],
   },
-  experience: {
-    title: "Experience",
+  path: {
+    title: "Path",
     items: [
-      {
-        period: "12/2024 – 06/2026",
-        role: "Fullstack Developer · Slever AI",
-        detail: "LLM-powered backends, microfrontends, stress testing",
-      },
-      {
-        period: "2025",
-        role: "Automation · UNIFAHE",
-        detail: "enrollment 80% faster",
-      },
-      {
-        period: "until 12/2028",
-        role: "BSc in Software Engineering · Anhanguera",
-        detail: "",
-      },
+      { when: "10/2026 → now", title: "Backend projects", detail: "PortfolioSync and Acessibilidade no Bairro: REST APIs with tests and CI." },
+      { when: "2025", title: "Automation · UNIFAHE (freelance)", detail: "Automated enrollment on top of legacy systems: 80% less time." },
+      { when: "12/2024 → 06/2026", title: "Full Stack Developer · Slever AI", detail: "TypeScript backends with LLMs for WhatsApp assistants, microfrontends and stress tests." },
+      { when: "until 12/2028", title: "Software Engineering · Anhanguera", detail: "Degree in progress." },
     ],
   },
-  contact: {
-    title: "Let's talk",
-  },
+  contact: { title: "Let's talk?", email: "Email" },
   langLabel: "Language",
 };

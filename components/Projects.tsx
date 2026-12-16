@@ -1,115 +1,244 @@
 "use client";
 
-import { useLanguage } from "./LanguageProvider";
+import type { CSSProperties, ReactNode } from "react";
+import { useLanguage, type Lang } from "@/components/LanguageProvider";
 import { links } from "@/lib/links";
 import type { ApiProject } from "@/lib/projects";
 
-function External({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children} ↗
-    </a>
-  );
-}
+// Repositories that already have their own card, plus the ones kept off the page for now.
+const HIDDEN_FROM_MORE = ["portfoliosync-api", "eventFlow-api", "hidrata", "claudinho-widget", "job-hunter-public", "BotTelegram"];
 
-// Same boxed tags on every card, the same style as the bot card.
-function Stack({ items }: { items: string[] }) {
-  if (items.length === 0) return null;
-  return (
-    <div className="tags mono">
-      {items.map((item) => (
-        <span key={item}>{item}</span>
-      ))}
-    </div>
-  );
-}
+type CardProps = {
+  className?: string;
+  name: string;
+  logo: string;
+  colors: [string, string];
+  copy: { tag: string; summary: string; strong: string; kind: string; result: string };
+  stack: readonly string[];
+  href: string;
+  children: ReactNode;
+};
 
-function ApiCard({ project }: { project: ApiProject }) {
+function Card({ className = "", name, logo, colors, copy, stack, href, children }: CardProps) {
+  const { t } = useLanguage();
   return (
-    <article className="card">
-      <h3>{project.title}</h3>
-      <p>{project.description}</p>
-      <Stack items={project.stack} />
-      <div className="card-links mono">
-        <External href={project.htmlUrl}>GitHub</External>
-        {project.demoUrl && <External href={project.demoUrl}>Demo</External>}
+    <article className={`pc reveal ${className}`} style={{ "--c1": colors[0], "--c2": colors[1] } as CSSProperties}>
+      <div className="stage">
+        <div className="aur" aria-hidden="true" />
+        <div className="tick" aria-hidden="true">
+          <div>{`✦ ${copy.tag} `.repeat(14)}</div>
+        </div>
+        <span className="logo">
+          {logo} {name}
+        </span>
+        <div className="mock">{children}</div>
+        <div className="res">
+          <small>{copy.kind}</small>
+          <p>{copy.result}</p>
+        </div>
+      </div>
+      <div className="info">
+        <div>
+          <h3>
+            <b>{name}</b>: {copy.summary} <b>{copy.strong}</b>
+          </h3>
+          <ul>
+            {stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <a className="go mag" href={href} target="_blank" rel="noopener noreferrer">
+          {t.projects.code} ↗
+        </a>
       </div>
     </article>
   );
 }
 
-type ApiProjects = {
-  es: ApiProject[] | null;
-  en: ApiProject[] | null;
-};
+function Devices({ screen, alt, phone }: { screen: ReactNode; alt: string; phone: ReactNode }) {
+  return (
+    <>
+      <div className="lap" aria-label={alt}>
+        <div className="lid">{screen}</div>
+        <div className="base" />
+      </div>
+      <div className="mob">{phone}</div>
+    </>
+  );
+}
 
-export function Projects({ apiProjects }: { apiProjects: ApiProjects }) {
+const FLOW = [
+  ["POST /api/places", ""],
+  ["Security", "401 · 403"],
+  ["@Valid", "400"],
+  ["Service", "author"],
+  ["PostgreSQL", "201"],
+];
+
+// Trimmed from PlaceController and PlaceService in the project repository.
+const CODE = [
+  [
+    "PlaceController.java",
+    `@PostMapping
+@ResponseStatus(HttpStatus.CREATED)
+public PlaceResponse create(
+    @RequestBody @Valid CreatePlaceRequest request,
+    Authentication authentication) {
+  return placeService.create(
+      request, authentication.getName());
+}`,
+  ],
+  [
+    "PlaceService.java",
+    `@Transactional
+public PlaceResponse create(CreatePlaceRequest request,
+                            String email) {
+  AppUser author = userRepository
+      .findByEmail(email).orElseThrow();
+  Place place = new Place(request.name(),
+      request.category(), request.latitude(),
+      request.longitude(), author);
+  return PlaceResponse.from(repository.save(place));
+}`,
+  ],
+];
+
+function highlight(source: string) {
+  return source.split(/(@\w+|\b(?:public|return)\b)/).map((part, i) => {
+    if (part.startsWith("@")) return <em key={i}>{part}</em>;
+    if (part === "public" || part === "return") return <i key={i}>{part}</i>;
+    return part;
+  });
+}
+
+export function Projects({ apiProjects }: { apiProjects: Record<Lang, ApiProject[] | null> }) {
   const { lang, t } = useLanguage();
   const p = t.projects;
-  // Every project from the API sits in the column next to the bot card.
   const fromApi = apiProjects[lang] ?? [];
+  // The PortfolioSync card takes its stack from the API, which reads it from GitHub.
+  const sync = fromApi.find((project) => project.repoName === "portfoliosync-api");
+  const more = fromApi.filter((project) => !HIDDEN_FROM_MORE.includes(project.repoName));
 
   return (
-    <section id="proyectos">
-      <h2 className="section-title">
-        <span>01 ·</span> {p.title}
-      </h2>
-      <div className="projects-panel">
-        <div className="pulse" aria-hidden="true" />
-        <div className="projects-grid">
-          <div className="featured-pair">
-            <article className="card card-featured">
-              <div className="body">
-                <span className="badge mono">{p.bot.badge}</span>
-                <h3>{p.bot.title}</h3>
-                <p>{p.bot.description}</p>
-                <Stack items={["Java", "PostgreSQL", "Docker", "JDBC", "DeepL API"]} />
-                <div className="card-links mono">
-                  <External href={links.botChannel}>{p.bot.viewChannel}</External>
-                  <External href={links.botRepo}>{p.bot.viewCode}</External>
-                </div>
-              </div>
-              <div className="metric mono">
-                <strong>19.761 → 85</strong>
-                <span>{p.bot.metricCaption}</span>
-              </div>
-            </article>
-
-            <div className="featured-side">
-              {fromApi.map((project) => (
-                <ApiCard key={project.repoName} project={project} />
-              ))}
+    <section id="work">
+      <h2>{p.title}</h2>
+      <div className="pcs">
+        <Card
+          className="wide back"
+          name="Acessibilidade no Bairro"
+          logo="♿"
+          colors={["#ffc61a", "#6b1f6e"]}
+          copy={p.accessibility}
+          stack={["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript"]}
+          href={links.accessibilityRepo}
+        >
+          {CODE.map(([file, source]) => (
+            <div className="ed" key={file}>
+              <header>● ● ● {file}</header>
+              <pre>{highlight(source)}</pre>
             </div>
+          ))}
+          <ol className="flow">
+            {FLOW.map(([step, note], i) => (
+              <li key={step} style={{ animationDelay: `${i * 0.7}s` }}>
+                {step}
+                <small>{note}</small>
+              </li>
+            ))}
+          </ol>
+        </Card>
+
+        <Card
+          name="PortfolioSync"
+          logo="⟳"
+          colors={["#ff5c7a", "#ff9a3c"]}
+          copy={p.portfoliosync}
+          stack={sync?.stack ?? ["Java 21", "Spring Boot 4", "PostgreSQL", "Flyway", "Docker"]}
+          href={sync?.htmlUrl ?? links.syncRepo}
+        >
+          <Devices
+            alt="Swagger UI"
+            screen={<img src="/img/swagger.jpg" alt="Swagger UI" loading="lazy" />}
+            phone={<img src="/img/m-port.jpg" alt="Portfolio" loading="lazy" />}
+          />
+        </Card>
+
+        <Card
+          name="Job Hunter"
+          logo="◎"
+          colors={["#19d3a2", "#2457ff"]}
+          copy={p.jobhunter}
+          stack={p.jobhunter.stack}
+          href={links.jobHunterRepo}
+        >
+          {/* Illustration with made-up companies: no real job data. */}
+          <Devices
+            alt="job-hunter"
+            screen={
+              <div className="tm" aria-hidden="true">
+                {["$ ./run.sh buscar", "Remotive … ok", "Adzuna … ok", "Tecnoempleo … ok", "filtro: Java · junior/mid", "repetidas: fuera"].map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p className="ok">✓ 3 nuevas → Telegram</p>
+              </div>
+            }
+            phone={
+              <div className="jh" aria-hidden="true">
+                <header>job-hunter</header>
+                <p className="me">bom dia</p>
+                <p>☀️ 3 vagas em aberto</p>
+                {[
+                  ["Junior Java Developer", "Acme · remoto"],
+                  ["Backend Java", "Globex · híbrido"],
+                  ["Java + Spring", "Initech · remoto"],
+                ].map(([job, company]) => (
+                  <p key={company}>
+                    <b>{job}</b>
+                    <br />
+                    {company}
+                  </p>
+                ))}
+              </div>
+            }
+          />
+        </Card>
+
+        <Card
+          className="wide mac"
+          name="Claudinho"
+          logo="✱"
+          colors={["#ff8a3d", "#8a2be2"]}
+          copy={p.claudinho}
+          stack={["Swift", "macOS"]}
+          href={links.claudinhoRepo}
+        >
+          <div className="menubar" aria-hidden="true">
+            <span>Finder</span>
+            <span className="r">
+              <img src="/img/barra.png" alt="" /> 22:01
+            </span>
           </div>
-
-          <article className="card">
-            <h3>{p.claudinho.title}</h3>
-            <p>{p.claudinho.description}</p>
-            <Stack items={["Swift", "7 ★ en GitHub"]} />
-            <div className="card-links mono">
-              <External href={links.claudinhoRepo}>GitHub</External>
-            </div>
-          </article>
-
-          <article className="card">
-            <h3>{p.airport.title}</h3>
-            <p>{p.airport.description}</p>
-            <Stack items={["TypeScript", "Express", "SQLite"]} />
-            <div className="card-links mono">
-              <External href={links.airportRepo}>GitHub</External>
-            </div>
-          </article>
-
-          <article className="card">
-            <h3>{p.tiempo.title}</h3>
-            <p>{p.tiempo.description}</p>
-            <Stack items={["React", "TypeScript", "Docker"]} />
-            <div className="card-links mono">
-              <External href={links.tiempoApp}>tiempo-focus.vercel.app</External>
-            </div>
-          </article>
-        </div>
+          <div className="pop">
+            <img src="/img/painel.gif" alt="Claudinho" loading="lazy" />
+          </div>
+        </Card>
       </div>
+
+      {more.length > 0 && (
+        <>
+          <h3 className="more">{p.more}</h3>
+          <div className="grid more">
+            {more.map((project) => (
+              <a className="card" key={project.repoName} href={project.htmlUrl} target="_blank" rel="noopener noreferrer">
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <code>{project.stack.join(" · ")}</code>
+              </a>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
