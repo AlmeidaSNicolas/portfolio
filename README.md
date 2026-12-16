@@ -1,6 +1,6 @@
 # Portfolio · Nicolas Almeida
 
-Personal portfolio built with Next.js and TypeScript. Spanish by default with an English toggle; deployed on Vercel. The project list comes from the [PortfolioSync API](https://github.com/AlmeidaSNicolas/portfoliosync-api) on the server (ISR, revalidated every hour), with the static cards as a fallback.
+Personal portfolio built with Next.js and TypeScript. Spanish by default with an English toggle; deployed on Vercel. The project list comes from the [PortfolioSync API](https://github.com/AlmeidaSNicolas/portfoliosync-api) on the server (ISR, revalidated every hour), with static content as a fallback. The featured cards are written by hand; the API feeds the PortfolioSync card and any other project it returns.
 
 ## Run locally
 
@@ -16,7 +16,8 @@ Open http://localhost:3000. Without `PORTFOLIO_API_URL` (or with the API down), 
 
 - Texts: `i18n/es.ts` (Spanish) and `i18n/en.ts` (English). Both files share the same shape, so TypeScript flags any missing translation.
 - Links (GitHub, LinkedIn, CV…): `lib/links.ts`.
-- CV: replace `public/cv/Nicolas_Almeida_CV.pdf`.
+- CV: replace `public/cv/Nicolas_Almeida_CV.pdf` (Spanish) and `public/cv/Nicolas_Almeida_CV_EN.pdf`.
+- Channel posts shown in the phone: `lib/channel.ts`.
 - Styles: `app/globals.css`.
 
 ## Deploy
