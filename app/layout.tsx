@@ -16,9 +16,9 @@ const display = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Nicolas Almeida · Backend Java Developer",
+  title: "Nicolas Almeida · Backend & Full Stack Engineer",
   description:
-    "Desarrollador backend Java en Laredo, Cantabria. Java 17/21, Spring Boot, PostgreSQL y Docker.",
+    "Backend Java y full stack en Laredo, Cantabria. Java 17/21, Spring Boot, PostgreSQL y Docker.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

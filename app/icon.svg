@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f4f1ea"/><g fill="none" stroke="#1c1917" stroke-width="1.4"><circle cx="16" cy="16" r="9.5"/><ellipse cx="16" cy="16" rx="4.5" ry="9.5"/><line x1="6.5" y1="16" x2="25.5" y2="16"/></g><circle cx="12.5" cy="11.5" r="1.8" fill="#e11d48"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M32 14V7" stroke="#ff6b4a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="6" r="5" fill="#ffc46b"/>
+  <rect x="1" y="29" width="8" height="18" rx="4" fill="#ff4d8d"/>
+  <rect x="55" y="29" width="8" height="18" rx="4" fill="#ff4d8d"/>
+  <path d="M19 13H45Q50 13 52.500 17L59 34Q61 38 59 42L52.500 57Q50 62 45 62H19Q14 62 11.500 57L5 42Q3 38 5 34L11.500 17Q14 13 19 13Z" fill="#ff6b4a"/>
+  <rect x="12" y="23" width="40" height="27" rx="13" fill="#160d12"/>
+  <rect x="21" y="29" width="7" height="15" rx="3.500" fill="#f4f1ec" transform="rotate(-18 24.500 36.500)"/>
+  <rect x="38" y="29" width="7" height="15" rx="3.500" fill="#f4f1ec" transform="rotate(-18 41.500 36.500)"/>
+</svg>
