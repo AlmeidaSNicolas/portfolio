@@ -2,7 +2,7 @@
 export const es = {
   nav: { home: "Inicio", projects: "Proyectos", github: "GitHub", path: "Trayectoria", contact: "Contacto" },
   intro: {
-    kicker: "Desarrollador de software · Laredo, Cantabria",
+    kicker: "Desarrollador de software · Backend y sistemas de IA",
     hello: "Hola, soy Nicolas.",
     build: "Yo construyo",
     things: ["APIs REST.", "backend.", "agentes de IA.", "apps.", "bots en Java.", "microfrontends."],
