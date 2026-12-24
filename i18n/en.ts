@@ -3,7 +3,7 @@ import type { Dictionary } from "./es";
 export const en: Dictionary = {
   nav: { home: "Home", projects: "Work", github: "GitHub", path: "Path", contact: "Contact" },
   intro: {
-    kicker: "Software developer · Laredo, Cantabria",
+    kicker: "Software developer · Backend & AI systems",
     hello: "Hi, I'm Nicolas.",
     build: "I build",
     things: ["REST APIs.", "backend.", "AI agents.", "apps.", "Java bots.", "microfrontends."],
