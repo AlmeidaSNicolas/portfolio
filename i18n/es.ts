@@ -2,11 +2,12 @@
 export const es = {
   nav: { home: "Inicio", projects: "Proyectos", github: "GitHub", path: "Trayectoria", contact: "Contacto" },
   intro: {
-    kicker: "Desarrollador de software · Backend y sistemas de IA",
+    kicker: "Software Engineer · Backend y sistemas de IA",
     hello: "Hola, soy Nicolas.",
     build: "Yo construyo",
-    things: ["APIs REST.", "backend.", "agentes de IA.", "apps.", "bots en Java.", "microfrontends."],
-    lead: "Backend Java y full stack. He integrado LLMs en asistentes en producción y hoy construyo APIs con Spring Boot.",
+    things: ["backend y sistemas de IA.", "APIs con Spring Boot.", "apps en TypeScript.", "integraciones con LLMs.", "sistemas RAG."],
+    lead: "Java, Spring Boot y TypeScript. Integro LLMs y RAG, he llevado asistentes a producción y desarrollo asistido por IA.",
+    pushed: ["webhook recibido", "portfolio actualizado"],
     talk: "Hablar conmigo",
     see: "Ver proyectos",
     cv: "Currículum en PDF",
@@ -60,7 +61,7 @@ export const es = {
   },
   hero: {
     groups: { backend: "Backend", data: "Datos", delivery: "Calidad", front: "Front", ai: "IA y equipo" },
-    teamSkills: ["Integración de LLMs", "Desarrollo asistido por IA", "Scrum", "Coordinación de equipo"],
+    teamSkills: ["RAG", "Integración de LLMs", "Desarrollo asistido por IA", "Scrum", "Coordinación de equipo"],
   },
   hidrata: {
     text: "Una app de iPhone que convierte beber agua en un juego: rachas, puntos, tienda y widgets.",

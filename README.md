@@ -19,7 +19,7 @@ Open http://localhost:3000. Without `PORTFOLIO_API_URL` (or with the API down), 
 - CV: replace `public/cv/Nicolas_Almeida_CV.pdf` (Spanish) and `public/cv/Nicolas_Almeida_CV_EN.pdf`.
 - Channel posts shown in the phone: `lib/channel.ts`.
 - Certificates: `lib/certificates.ts`. GitHub activity: `lib/github.ts` (public data, no token).
-- Styles: `app/globals.css`.
+- Styles: `app/globals.css` (layout) and `app/theme.css` (colors and identity).
 
 ## Deploy
 

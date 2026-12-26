@@ -3,11 +3,12 @@ import type { Dictionary } from "./es";
 export const en: Dictionary = {
   nav: { home: "Home", projects: "Work", github: "GitHub", path: "Path", contact: "Contact" },
   intro: {
-    kicker: "Software developer · Backend & AI systems",
+    kicker: "Software Engineer · Backend & AI Systems",
     hello: "Hi, I'm Nicolas.",
     build: "I build",
-    things: ["REST APIs.", "backend.", "AI agents.", "apps.", "Java bots.", "microfrontends."],
-    lead: "Java backend and full stack. I have put LLMs into assistants running in production, and today I build APIs with Spring Boot.",
+    things: ["backend and AI systems.", "Spring Boot APIs.", "TypeScript apps.", "LLM integrations.", "RAG systems."],
+    lead: "Java, Spring Boot and TypeScript. I integrate LLMs and RAG, have put assistants into production, and develop with AI assistance.",
+    pushed: ["webhook received", "portfolio updated"],
     talk: "Talk to me",
     see: "See my work",
     cv: "CV in PDF",
@@ -61,7 +62,7 @@ export const en: Dictionary = {
   },
   hero: {
     groups: { backend: "Backend", data: "Data", delivery: "Quality", front: "Front", ai: "AI and team" },
-    teamSkills: ["LLM integration", "AI-assisted development", "Scrum", "Team lead"],
+    teamSkills: ["RAG", "LLM integration", "AI-assisted development", "Scrum", "Team lead"],
   },
   hidrata: {
     text: "An iPhone app that turns drinking water into a game: streaks, points, a shop and widgets.",

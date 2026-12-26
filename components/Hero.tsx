@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { Mascot } from "@/components/Mascot";
 import { links } from "@/lib/links";
 
 export function Hero() {
@@ -19,7 +18,6 @@ export function Hero() {
 
   return (
     <header className="hello" id="top">
-      <Mascot />
       <p className="kicker">{t.intro.kicker}</p>
       <h1>
         {t.intro.hello}
@@ -37,6 +35,10 @@ export function Hero() {
           {t.intro.see} ↓
         </a>
       </div>
+      <pre className="term">
+        {"$ whoami\nSoftware Engineer\nJava · Spring Boot · TypeScript\nLLM Integration · RAG\nAI-Assisted Development\n$ git push\n"}
+        <em>{t.intro.pushed.map((line) => `→ ${line}`).join("\n")}</em>
+      </pre>
       <div className="cvs">
         <span>{t.intro.cv}</span>
         <a href={links.cv.es} download="Nicolas_Almeida_CV_ES.pdf">
