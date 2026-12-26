@@ -32,7 +32,7 @@ export const en: Dictionary = {
     subtitle: "projects, experience and stack",
     hello: "Hi! I know Nicolas's projects, experience and stack. What would you like to know?",
     questions: [
-      { q: "What has he shipped?", a: "PortfolioSync (a Spring Boot API in production), Job Hunter, the Geopolítica News bot, Hidrata for iPhone, Claudinho for Mac and, with a team, Acessibilidade no Bairro." },
+      { q: "What has he shipped?", a: "PortfolioSync (a Spring Boot API in production), Job Hunter, the Geopolítica News bot, Claudinho for Mac and, with a team, Acessibilidade no Bairro." },
       { q: "Where has he worked?", a: "Full Stack Developer at Slever AI from 12/2024 to 06/2026, plus a freelance automation for UNIFAHE in 2025." },
       { q: "What does he use on the backend?", a: "Java 17 and 21, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL, Flyway, JUnit 5, Mockito and Testcontainers." },
     ],
@@ -64,16 +64,12 @@ export const en: Dictionary = {
     groups: { backend: "Backend", data: "Data", delivery: "Quality", front: "Front", ai: "AI and team" },
     teamSkills: ["RAG", "LLM integration", "AI-assisted development", "Scrum", "Team lead"],
   },
-  hidrata: {
-    text: "An iPhone app that turns drinking water into a game: streaks, points, a shop and widgets.",
-    chips: ["SwiftUI", "54 tests", "14 achievements", "Tested on simulator"],
-  },
   bot: {
     title: "The bot in numbers",
     text: "Geopolítica News filters, translates and posts news to Telegram on its own.",
     stats: ["posts", "outlets", "topic filters", "countries watched"],
     pipeline: ["NewsAPI", "3 filters", "dedup", "DeepL", "Telegram"],
-    note: "Posts counted on the channel on 16 Dec 2026.",
+    note: "Posts counted on the channel on 27 Dec 2026.",
   },
   projects: {
     title: "Work",

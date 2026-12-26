@@ -31,7 +31,7 @@ export const es = {
     subtitle: "proyectos, experiencia y stack",
     hello: "¡Hola! Conozco los proyectos, la experiencia y la stack de Nicolas. ¿Qué quieres saber?",
     questions: [
-      { q: "¿Qué proyectos ha publicado?", a: "PortfolioSync (API con Spring Boot en producción), Job Hunter, el bot Geopolítica News, Hidrata para iPhone, Claudinho para Mac y, en equipo, Acessibilidade no Bairro." },
+      { q: "¿Qué proyectos ha publicado?", a: "PortfolioSync (API con Spring Boot en producción), Job Hunter, el bot Geopolítica News, Claudinho para Mac y, en equipo, Acessibilidade no Bairro." },
       { q: "¿Dónde ha trabajado?", a: "Full Stack Developer en Slever AI de 12/2024 a 06/2026, y una automatización freelance para UNIFAHE en 2025." },
       { q: "¿Qué usa en backend?", a: "Java 17 y 21, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL, Flyway, JUnit 5, Mockito y Testcontainers." },
     ],
@@ -63,16 +63,12 @@ export const es = {
     groups: { backend: "Backend", data: "Datos", delivery: "Calidad", front: "Front", ai: "IA y equipo" },
     teamSkills: ["RAG", "Integración de LLMs", "Desarrollo asistido por IA", "Scrum", "Coordinación de equipo"],
   },
-  hidrata: {
-    text: "Una app de iPhone que convierte beber agua en un juego: rachas, puntos, tienda y widgets.",
-    chips: ["SwiftUI", "54 tests", "14 logros", "Probada en simulador"],
-  },
   bot: {
     title: "El bot en datos",
     text: "Geopolítica News filtra, traduce y publica noticias en Telegram, solo.",
     stats: ["publicaciones", "medios", "filtros temáticos", "países vigilados"],
     pipeline: ["NewsAPI", "3 filtros", "sin duplicados", "DeepL", "Telegram"],
-    note: "Publicaciones contadas en el canal el 16/12/2026.",
+    note: "Publicaciones contadas en el canal el 27/12/2026.",
   },
   projects: {
     title: "Proyectos",
