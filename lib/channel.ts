@@ -1,19 +1,19 @@
-// Recent posts of the public channel, copied on 16/12/2026.
+// Recent posts of the public channel, copied on 27/12/2026.
 export const channelPosts: [string, string][] = [
   [
-    "[Economia]",
-    "Autoridades do Irã se mostram desafiadoras enquanto os EUA pressionam as exportações chinesas de petróleo"
-  ],
-  [
     "[Conflito]",
-    "A guerra entre a Rússia e a Ucrânia domina as discussões na cúpula do G20"
+    "Rússia e Ucrânia libertam 1.000 prisioneiros de guerra"
   ],
   [
     "[Economia]",
-    "Reino Unido acusa a Rússia de um ataque cibernético ao setor energético"
+    "“Caos” na cadeia de suprimentos: China adverte os EUA contra a aprovação do projeto de lei sobre exportações"
   ],
   [
-    "[Economia]",
-    "A UE impõe novas sanções ao Irã, alegando ataques cibernéticos a supermercados"
+    "[Tech]",
+    "Trump deve assinar projeto de lei que visa restringir a exportação de chips de IA para a China: o que sabemos"
+  ],
+  [
+    "[Tech]",
+    "EUA e China prorrogam trégua comercial por seis meses em meio a tensões relacionadas a chips de IA"
   ]
 ];
