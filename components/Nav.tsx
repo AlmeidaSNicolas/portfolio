@@ -13,6 +13,7 @@ export function Nav() {
   ];
   return (
     <nav className="pill">
+      <strong className="brand">~/stackdoalmeida</strong>
       <div>
         {items.map(([href, label]) => (
           <a key={href} href={href}>

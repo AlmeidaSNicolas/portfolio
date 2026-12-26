@@ -1,29 +1,24 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
+import "./theme.css";
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "700", "800"],
   variable: "--font-mono",
 });
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-display",
-});
-
 export const metadata: Metadata = {
-  title: "Nicolas Almeida · Backend & Full Stack Engineer",
+  title: "Nicolas Almeida · Software Engineer · Backend & AI Systems",
   description:
-    "Backend Java y full stack en Laredo, Cantabria. Java 17/21, Spring Boot, PostgreSQL y Docker.",
+    "Software Engineer en Laredo, Cantabria. Java, Spring Boot, TypeScript, integración de LLMs y RAG.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${mono.variable} ${display.variable}`}>
+    <html lang="es" className={mono.variable}>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
