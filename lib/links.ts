@@ -7,6 +7,7 @@ export const links = {
   botChannel: "https://t.me/geopoliticaNews",
   botRepo: "https://github.com/AlmeidaSNicolas/BotTelegram",
   claudinhoRepo: "https://github.com/AlmeidaSNicolas/claudinho-widget",
+  portfolioRepo: "https://github.com/AlmeidaSNicolas/portfolio",
   syncRepo: "https://github.com/AlmeidaSNicolas/portfoliosync-api",
   jobHunterRepo: "https://github.com/AlmeidaSNicolas/job-hunter-public",
   accessibilityRepo: "https://github.com/acessibilidade-no-bairro/acessibilidade-no-bairro",

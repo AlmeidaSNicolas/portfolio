@@ -1,14 +1,14 @@
 "use client";
 
 import { Activity } from "@/components/Activity";
+import { Certification } from "@/components/Certification";
 import { Chat } from "@/components/Chat";
-import { Stack } from "@/components/Stack";
-import { Effects } from "@/components/Effects";
+import { Contact } from "@/components/Contact";
 import { Hero } from "@/components/Hero";
+import { Metro } from "@/components/Metro";
 import { Nav } from "@/components/Nav";
-import { Projects } from "@/components/Projects";
-import { Showcase } from "@/components/Showcase";
-import { Contact, Path, Team } from "@/components/Sections";
+import { Path } from "@/components/Path";
+import { Stack } from "@/components/Stack";
 import type { ApiProject } from "@/lib/projects";
 import type { Lang } from "@/components/LanguageProvider";
 import type { Activity as GitHubActivity } from "@/lib/github";
@@ -18,23 +18,19 @@ type Props = { apiProjects: Record<Lang, ApiProject[] | null>; activity: GitHubA
 export function Site({ apiProjects, activity }: Props) {
   return (
     <>
-      <div className="cur" aria-hidden="true" />
-      <div className="bar" aria-hidden="true" />
       <div className="wrap">
         <Nav />
         <main>
           <Hero />
-          <Showcase />
-          <Projects apiProjects={apiProjects} />
+          <Metro apiProjects={apiProjects} />
+          <Certification />
+          <Path />
           {activity && <Activity data={activity} />}
           <Stack />
-          <Team />
-          <Path />
-          <Contact />
         </main>
+        <Contact />
       </div>
       <Chat />
-      <Effects />
     </>
   );
 }

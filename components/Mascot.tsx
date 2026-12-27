@@ -1,9 +1,7 @@
-// Original mascot: a flat white bot with the site colours turning inside it. Its eyes follow the pointer (see Effects).
-export function Mascot({ className = "" }: { className?: string }) {
+// The chat mascot: a face with blinking eyes.
+export function Mascot() {
   return (
-    <span className={`blob ${className}`} aria-hidden="true">
-      <span className="swirl" />
-      <span className="pearl" />
+    <span className="blob" aria-hidden="true">
       <span className="eyes">
         <i />
         <i />
