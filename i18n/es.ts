@@ -7,7 +7,6 @@ export const es = {
     build: "Yo construyo",
     things: ["backend y sistemas de IA.", "APIs con Spring Boot.", "apps en TypeScript.", "integraciones con LLMs.", "sistemas RAG."],
     lead: "Java, Spring Boot y TypeScript. Integro LLMs y RAG, he llevado asistentes a producción y desarrollo asistido por IA.",
-    pushed: ["webhook recibido", "portfolio actualizado"],
     talk: "Hablar conmigo",
     see: "Ver proyectos",
     cv: "Currículum en PDF",

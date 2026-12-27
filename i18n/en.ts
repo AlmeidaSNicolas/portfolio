@@ -8,7 +8,6 @@ export const en: Dictionary = {
     build: "I build",
     things: ["backend and AI systems.", "Spring Boot APIs.", "TypeScript apps.", "LLM integrations.", "RAG systems."],
     lead: "Java, Spring Boot and TypeScript. I integrate LLMs and RAG, have put assistants into production, and develop with AI assistance.",
-    pushed: ["webhook received", "portfolio updated"],
     talk: "Talk to me",
     see: "See my work",
     cv: "CV in PDF",

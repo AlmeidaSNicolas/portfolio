@@ -35,10 +35,6 @@ export function Hero() {
           {t.intro.see} ↓
         </a>
       </div>
-      <pre className="term">
-        {"$ whoami\nSoftware Engineer\nJava · Spring Boot · TypeScript\nLLM Integration · RAG\nAI-Assisted Development\n$ git push\n"}
-        <em>{t.intro.pushed.map((line) => `→ ${line}`).join("\n")}</em>
-      </pre>
       <div className="cvs">
         <span>{t.intro.cv}</span>
         <a href={links.cv.es} download="Nicolas_Almeida_CV_ES.pdf">
