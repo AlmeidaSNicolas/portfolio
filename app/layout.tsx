@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
-import "./theme.css";
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700", "800"],
-  variable: "--font-mono",
+const overpass = localFont({
+  src: [
+    { path: "./fonts/overpass-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/overpass-latin-700-normal.woff2", weight: "700" },
+    { path: "./fonts/overpass-latin-900-normal.woff2", weight: "900" },
+  ],
+  variable: "--font",
 });
 
 export const metadata: Metadata = {
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={mono.variable}>
+    <html lang="es" className={overpass.variable}>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
